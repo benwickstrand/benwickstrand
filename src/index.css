@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+/* Custom Pastel Theme */
+@theme {
+  --color-cream: #fef7f0;
+  --color-peach: #fdd8c9;
+  --color-blush: #f8b4b4;
+  --color-lavender: #e4d4f4;
+  --color-mint: #c8f7dc;
+  --color-sky: #c4e0f9;
+  --color-coral: #ff8a80;
+  --color-sage: #a8d5ba;
+}
+
+/* Prevent body scrolling and bouncing */
+html, body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  overscroll-behavior: none;
+  -webkit-overflow-scrolling: touch;
+  touch-action: none;
+  font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--color-cream);
+}
+
+#root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Safe area insets for notched devices */
+.safe-area-top {
+  padding-top: env(safe-area-inset-top);
+}
+
+.safe-area-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Haptic-like button feedback */
+.haptic-button {
+  transition: transform 0.1s ease-out;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.haptic-button:active {
+  transform: scale(0.95);
+}
+
+/* Shutter button specific styling */
+.shutter-button {
+  transition: transform 0.15s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.15s ease;
+}
+
+.shutter-button:active {
+  transform: scale(0.9);
+}
+
+/* Prevent text selection on mobile */
+* {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+input, textarea {
+  -webkit-user-select: text;
+  user-select: text;
+}
